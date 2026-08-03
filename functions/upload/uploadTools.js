@@ -31,7 +31,7 @@ export function generateShortId(length = 8) {
     return result;
 }
 
-const UNKNOWN_IP_ADDRESS = '未知';
+const UNKNOWN_IP_ADDRESS = 'Không rõ';
 
 // 获取IP地址
 export async function getIPAddress(env, ip, securityConfig = null) {
@@ -507,7 +507,7 @@ export async function buildUniqueFileId(context, fileName, fileType = 'applicati
 
         // 防止无限循环，最多尝试1000次
         if (counter > 1000) {
-            throw new Error('无法生成唯一的文件ID');
+            throw new Error('Không thể tạo ID tệp duy nhất');
         }
     }
 }

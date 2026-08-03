@@ -28,7 +28,7 @@ export async function onRequest(context) {
         const { name, permissions, owner, expiresAt = null, autoDelete = false } = body
 
         if (!name || !permissions || !owner) {
-            return new Response(JSON.stringify({ error: '缺少必要参数' }), {
+            return new Response(JSON.stringify({ error: 'Thiếu tham số cần thiết' }), {
                 status: 400,
                 headers: {
                     'content-type': 'application/json',
@@ -49,7 +49,7 @@ export async function onRequest(context) {
         const tokenId = url.searchParams.get('id')
         
         if (!tokenId) {
-            return new Response(JSON.stringify({ error: '缺少Token ID' }), {
+            return new Response(JSON.stringify({ error: 'Thiếu Token ID' }), {
                 status: 400,
                 headers: {
                     'content-type': 'application/json',
@@ -71,7 +71,7 @@ export async function onRequest(context) {
         const { tokenId, permissions, expiresAt = null, autoDelete = false } = body
 
         if (!tokenId || !permissions) {
-            return new Response(JSON.stringify({ error: '缺少必要参数' }), {
+            return new Response(JSON.stringify({ error: 'Thiếu tham số cần thiết' }), {
                 status: 400,
                 headers: {
                     'content-type': 'application/json',
@@ -192,7 +192,7 @@ export async function deleteApiToken(db, tokenId) {
     const settings = settingsStr ? JSON.parse(settingsStr) : {}
     
     if (!settings.apiTokens?.tokens?.[tokenId]) {
-        return { error: 'Token 不存在' }
+        return { error: 'Token không tồn tại' }
     }
     
     delete settings.apiTokens.tokens[tokenId]
@@ -200,7 +200,7 @@ export async function deleteApiToken(db, tokenId) {
     // 保存到数据库
     await db.put('manage@sysConfig@security', JSON.stringify(settings))
     
-    return { success: true, message: 'Token 已删除' }
+    return { success: true, message: 'Token đã bị xóa' }
 }
 
 // 更新API Token
@@ -209,7 +209,7 @@ async function updateApiToken(db, tokenId, permissions, expiresAt = null, autoDe
     const settings = settingsStr ? JSON.parse(settingsStr) : {}
     
     if (!settings.apiTokens?.tokens?.[tokenId]) {
-        return { error: 'Token 不存在' }
+        return { error: 'Token không tồn tại' }
     }
     
     settings.apiTokens.tokens[tokenId].permissions = permissions
@@ -222,7 +222,7 @@ async function updateApiToken(db, tokenId, permissions, expiresAt = null, autoDe
     
     return {
         success: true,
-        message: 'Token 已更新',
+        message: 'Token đã được cập nhật',
         tokenId
     }
 }

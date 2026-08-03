@@ -13,7 +13,7 @@ export async function validateApiToken(request, db, requiredPermission) {
     const authHeader = request.headers.get('Authorization');
     
     if (!authHeader) {
-        return { valid: false, error: '缺少Authorization头' };
+        return { valid: false, error: 'Thiếu header Authorization' };
     }
 
     let token;
@@ -26,24 +26,24 @@ export async function validateApiToken(request, db, requiredPermission) {
     }
 
     if (!token) {
-        return { valid: false, error: '无效的Token格式' };
+        return { valid: false, error: 'Định dạng Token không hợp lệ' };
     }
 
     // 获取完整Token数据
     const tokenData = await getTokenData(db, token);
     
     if (!tokenData) {
-        return { valid: false, error: '无效的Token' };
+        return { valid: false, error: 'Token không hợp lệ' };
     }
 
     // 检查Token是否已过期
     if (isExpired(tokenData.expiresAt)) {
-        return { valid: false, error: 'Token 已过期' };
+        return { valid: false, error: 'Token đã hết hạn' };
     }
 
     // 检查权限，如果不需要特定权限（requiredPermission为null），则只要token有效就通过
     if (requiredPermission !== null && !tokenData.permissions.includes(requiredPermission)) {
-        return { valid: false, error: `缺少${requiredPermission}权限` };
+        return { valid: false, error: `Thiếu quyền ${requiredPermission}` };
     }
 
     return { valid: true };

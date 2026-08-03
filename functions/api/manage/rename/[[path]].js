@@ -104,7 +104,7 @@ export async function onRequest(context) {
         if (existingFile && existingFile.value !== null) {
             return new Response(JSON.stringify({
                 success: false,
-                message: '目标文件名已存在',
+                message: 'Tên tệp đích đã tồn tại',
             }), {
                 status: 409,
                 headers: { 'Content-Type': 'application/json', ...corsHeaders },
@@ -153,7 +153,7 @@ export async function onRequest(context) {
         if (metadata?.Channel === 'Telegram' || metadata?.Channel === undefined) {
             return new Response(JSON.stringify({
                 success: false,
-                message: '旧版 Telegram/Telegraph 渠道不支持重命名',
+                message: 'Kênh Telegram/Telegraph phiên bản cũ không hỗ trợ đổi tên',
             }), {
                 status: 400,
                 headers: { 'Content-Type': 'application/json', ...corsHeaders },

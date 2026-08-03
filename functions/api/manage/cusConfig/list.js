@@ -52,7 +52,7 @@ function dealByIP(data) {
 
         groups.set(ip, {
             ip,
-            address: item.metadata?.UploadAddress || '未知',
+            address: item.metadata?.UploadAddress || 'Không rõ',
             count: 1,
         });
     }
